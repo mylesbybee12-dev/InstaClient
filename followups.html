@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaClient - Follow-ups</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="p-6">
+            <h2 class="text-2xl font-bold text-white mb-8">InstaClient</h2>
+            <nav class="space-y-2">
+                <a href="dashboard.html" class="nav-link">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="prospects.html" class="nav-link">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    Prospects
+                </a>
+                <a href="followups.html" class="nav-link active">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                    Follow-ups
+                </a>
+                <a href="insights.html" class="nav-link">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Insights
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="logout-btn">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                </svg>
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <nav class="navbar">
+            <div class="flex items-center justify-between">
+                <h1 class="text-2xl font-bold" style="color: var(--iron-grey);">Follow-ups</h1>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--steel-blue);">
+                            <span class="text-white font-medium text-sm">JD</span>
+                        </div>
+                        <span class="text-sm font-medium" style="color: var(--iron-grey);">John Doe</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Follow-ups Content -->
+        <div class="p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Today's Follow-ups -->
+                <div class="content-card">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold" style="color: var(--iron-grey);">Today's Follow-ups</h2>
+                        <span class="text-sm font-medium" style="color: var(--steel-blue);">4 pending</span>
+                    </div>
+                    <div class="space-y-3" id="tasksList">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- This Week -->
+                <div class="content-card">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold" style="color: var(--iron-grey);">This Week</h2>
+                        <span class="text-sm font-medium" style="color: var(--steel-blue);">8 tasks</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <span class="task-text">Send recruiting pitch to @fitness_bros</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <span class="task-text">Follow up with Marcus Thompson</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <span class="task-text">Schedule call with @college_ballers</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <span class="task-text">Review responses from frat prospects</span>
+                        </div>
+                        <div class="task-item completed">
+                            <input type="checkbox" class="task-checkbox" checked>
+                            <span class="task-text">Update prospect database</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <span class="task-text">Send follow-up to D2D reps</span>
+                        </div>
+                        <div class="task-item completed">
+                            <input type="checkbox" class="task-checkbox" checked>
+                            <span class="task-text">Check Instagram analytics</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <span class="task-text">Reach out to new athlete tags</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming -->
+                <div class="content-card lg:col-span-2">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold" style="color: var(--iron-grey);">Upcoming Calls & Meetings</h2>
+                        <button class="btn-primary">+ Add Event</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-lg border-2" style="border-color: var(--icy-blue); background-color: rgba(169, 206, 244, 0.05);">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <h3 class="font-bold mb-1" style="color: var(--iron-grey);">Call with Emily Rodriguez</h3>
+                                    <p class="text-sm text-gray-600">Discuss D2D opportunity</p>
+                                    <p class="text-sm mt-2" style="color: var(--steel-blue);">Tomorrow, 2:00 PM</p>
+                                </div>
+                                <span class="status-badge status-interested">High Priority</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-lg border-2" style="border-color: var(--icy-blue); background-color: rgba(169, 206, 244, 0.05);">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <h3 class="font-bold mb-1" style="color: var(--iron-grey);">Follow-up with @mikechen_fit</h3>
+                                    <p class="text-sm text-gray-600">Send training resources and next steps</p>
+                                    <p class="text-sm mt-2" style="color: var(--steel-blue);">Friday, 10:00 AM</p>
+                                </div>
+                                <span class="status-badge status-messaged">Medium</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-lg border-2" style="border-color: var(--icy-blue); background-color: rgba(169, 206, 244, 0.05);">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <h3 class="font-bold mb-1" style="color: var(--iron-grey);">Group DM: Frat prospects</h3>
+                                    <p class="text-sm text-gray-600">Intro to company culture and benefits</p>
+                                    <p class="text-sm mt-2" style="color: var(--steel-blue);">Next Monday, 3:30 PM</p>
+                                </div>
+                                <span class="status-badge status-visited">Low</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - InstaClient</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-body">
+    <div class="flex items-center justify-center min-h-screen">
+        <div class="login-container">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold mb-2" style="color: var(--iron-grey);">InstaClient</h1>
+                <p class="text-gray-600">Create your account</p>
+            </div>
+
+            <form id="signupForm" class="space-y-6">
+                <div>
+                    <label for="fullName" class="block text-sm font-medium mb-2" style="color: var(--iron-grey);">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        class="login-input"
+                        placeholder="John Doe"
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium mb-2" style="color: var(--iron-grey);">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        class="login-input"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div>
+                    <label for="instagram" class="block text-sm font-medium mb-2" style="color: var(--iron-grey);">Instagram Handle</label>
+                    <input
+                        type="text"
+                        id="instagram"
+                        class="login-input"
+                        placeholder="@yourhandle"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium mb-2" style="color: var(--iron-grey);">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        class="login-input"
+                        placeholder="••••••••"
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <div>
+                    <label for="confirmPassword" class="block text-sm font-medium mb-2" style="color: var(--iron-grey);">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        class="login-input"
+                        placeholder="••••••••"
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <div id="errorMessage" class="hidden text-red-600 text-sm text-center">
+                    Please fill in all fields
+                </div>
+
+                <button type="submit" class="btn-primary w-full">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-500 mb-4">Already have an account?</p>
+                <a href="index.html" class="btn-secondary w-full block text-center">
+                    Sign In
+                </a>
+            </div>
+
+            <div class="mt-4 text-center text-sm text-gray-500">
+                <p>This is a demo - any valid info will work</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

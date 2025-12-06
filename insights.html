@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights - InstaClient</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="p-6">
+                <h2 class="text-2xl font-bold text-white mb-8">InstaClient</h2>
+                <nav class="space-y-2">
+                    <a href="dashboard.html" class="nav-link">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="prospects.html" class="nav-link">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        Prospects
+                    </a>
+                    <a href="followups.html" class="nav-link">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                        Follow-ups
+                    </a>
+                    <a href="insights.html" class="nav-link active">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        Insights
+                    </a>
+                    <a href="settings.html" class="nav-link">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        Settings
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="logout-btn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navigation -->
+            <nav class="navbar">
+                <h2 class="text-2xl font-bold" style="color: var(--iron-grey);">Insights & Analytics</h2>
+                <div class="flex items-center gap-4">
+                    <span style="color: var(--blue-slate);">admin@instaclient.com</span>
+                </div>
+            </nav>
+
+            <!-- Content -->
+            <div class="p-8">
+                <!-- Overview Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card">
+                        <h3 class="text-sm font-semibold mb-2" style="color: var(--blue-slate);">Total Messages Sent</h3>
+                        <p class="text-3xl font-bold" style="color: var(--iron-grey);">247</p>
+                        <p class="text-sm mt-2" style="color: #10b981;">↑ 23% from last week</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="text-sm font-semibold mb-2" style="color: var(--blue-slate);">Response Rate</h3>
+                        <p class="text-3xl font-bold" style="color: var(--iron-grey);">38%</p>
+                        <p class="text-sm mt-2" style="color: #10b981;">↑ 5% from last week</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="text-sm font-semibold mb-2" style="color: var(--blue-slate);">Interested Prospects</h3>
+                        <p class="text-3xl font-bold" style="color: var(--iron-grey);">52</p>
+                        <p class="text-sm mt-2" style="color: #10b981;">↑ 12% from last week</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="text-sm font-semibold mb-2" style="color: var(--blue-slate);">Avg. Response Time</h3>
+                        <p class="text-3xl font-bold" style="color: var(--iron-grey);">2.4h</p>
+                        <p class="text-sm mt-2" style="color: #ef4444;">↓ 0.3h from last week</p>
+                    </div>
+                </div>
+
+                <!-- Performance by Source -->
+                <div class="content-card mb-8">
+                    <h2 class="text-xl font-bold mb-6" style="color: var(--iron-grey);">Performance by Source</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="source-stat">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="font-semibold" style="color: var(--iron-grey);">Frat Tag</h3>
+                                <span class="text-sm font-semibold" style="color: var(--steel-blue);">45% Response Rate</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%; background: var(--steel-blue);"></div>
+                            </div>
+                            <p class="text-sm mt-2" style="color: var(--blue-slate);">87 messages sent • 39 responded</p>
+                        </div>
+
+                        <div class="source-stat">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="font-semibold" style="color: var(--iron-grey);">College Athlete</h3>
+                                <span class="text-sm font-semibold" style="color: var(--steel-blue);">42% Response Rate</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 42%; background: var(--steel-blue);"></div>
+                            </div>
+                            <p class="text-sm mt-2" style="color: var(--blue-slate);">72 messages sent • 30 responded</p>
+                        </div>
+
+                        <div class="source-stat">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="font-semibold" style="color: var(--iron-grey);">D2D Sales Rep</h3>
+                                <span class="text-sm font-semibold" style="color: var(--steel-blue);">35% Response Rate</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 35%; background: var(--steel-blue);"></div>
+                            </div>
+                            <p class="text-sm mt-2" style="color: var(--blue-slate);">53 messages sent • 19 responded</p>
+                        </div>
+
+                        <div class="source-stat">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="font-semibold" style="color: var(--iron-grey);">Influencer</h3>
+                                <span class="text-sm font-semibold" style="color: var(--steel-blue);">28% Response Rate</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 28%; background: var(--steel-blue);"></div>
+                            </div>
+                            <p class="text-sm mt-2" style="color: var(--blue-slate);">35 messages sent • 10 responded</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Breakdown -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div class="content-card">
+                        <h2 class="text-xl font-bold mb-6" style="color: var(--iron-grey);">Status Breakdown</h2>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-4 h-4 rounded-full" style="background: #3b82f6;"></div>
+                                    <span style="color: var(--iron-grey);">Messaged</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="font-semibold" style="color: var(--blue-slate);">89 prospects</span>
+                                    <span class="text-sm" style="color: var(--blue-slate);">36%</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-4 h-4 rounded-full" style="background: #10b981;"></div>
+                                    <span style="color: var(--iron-grey);">Replied</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="font-semibold" style="color: var(--blue-slate);">52 prospects</span>
+                                    <span class="text-sm" style="color: var(--blue-slate);">21%</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-4 h-4 rounded-full" style="background: #f59e0b;"></div>
+                                    <span style="color: var(--iron-grey);">Interested</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="font-semibold" style="color: var(--blue-slate);">64 prospects</span>
+                                    <span class="text-sm" style="color: var(--blue-slate);">26%</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-4 h-4 rounded-full" style="background: #6b7280;"></div>
+                                    <span style="color: var(--iron-grey);">Opened</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="font-semibold" style="color: var(--blue-slate);">42 prospects</span>
+                                    <span class="text-sm" style="color: var(--blue-slate);">17%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Best Performing Times -->
+                    <div class="content-card">
+                        <h2 class="text-xl font-bold mb-6" style="color: var(--iron-grey);">Best Performing Times</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span style="color: var(--iron-grey);">Morning (6am - 12pm)</span>
+                                    <span class="font-semibold" style="color: var(--steel-blue);">42%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 42%; background: linear-gradient(90deg, var(--icy-blue), var(--steel-blue));"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span style="color: var(--iron-grey);">Afternoon (12pm - 6pm)</span>
+                                    <span class="font-semibold" style="color: var(--steel-blue);">38%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 38%; background: linear-gradient(90deg, var(--icy-blue), var(--steel-blue));"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span style="color: var(--iron-grey);">Evening (6pm - 12am)</span>
+                                    <span class="font-semibold" style="color: var(--steel-blue);">45%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%; background: linear-gradient(90deg, var(--icy-blue), var(--steel-blue));"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span style="color: var(--iron-grey);">Night (12am - 6am)</span>
+                                    <span class="font-semibold" style="color: var(--steel-blue);">25%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 25%; background: linear-gradient(90deg, var(--icy-blue), var(--steel-blue));"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Trend -->
+                <div class="content-card">
+                    <h2 class="text-xl font-bold mb-6" style="color: var(--iron-grey);">7-Day Activity Trend</h2>
+                    <div class="grid grid-cols-7 gap-4">
+                        <div class="text-center">
+                            <p class="text-sm mb-2" style="color: var(--blue-slate);">Mon</p>
+                            <div class="trend-bar-container">
+                                <div class="trend-bar" style="height: 70%;"></div>
+                            </div>
+                            <p class="text-xs mt-2" style="color: var(--iron-grey);">35</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm mb-2" style="color: var(--blue-slate);">Tue</p>
+                            <div class="trend-bar-container">
+                                <div class="trend-bar" style="height: 85%;"></div>
+                            </div>
+                            <p class="text-xs mt-2" style="color: var(--iron-grey);">42</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm mb-2" style="color: var(--blue-slate);">Wed</p>
+                            <div class="trend-bar-container">
+                                <div class="trend-bar" style="height: 60%;"></div>
+                            </div>
+                            <p class="text-xs mt-2" style="color: var(--iron-grey);">28</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm mb-2" style="color: var(--blue-slate);">Thu</p>
+                            <div class="trend-bar-container">
+                                <div class="trend-bar" style="height: 95%;"></div>
+                            </div>
+                            <p class="text-xs mt-2" style="color: var(--iron-grey);">48</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm mb-2" style="color: var(--blue-slate);">Fri</p>
+                            <div class="trend-bar-container">
+                                <div class="trend-bar" style="height: 100%;"></div>
+                            </div>
+                            <p class="text-xs mt-2" style="color: var(--iron-grey);">52</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm mb-2" style="color: var(--blue-slate);">Sat</p>
+                            <div class="trend-bar-container">
+                                <div class="trend-bar" style="height: 45%;"></div>
+                            </div>
+                            <p class="text-xs mt-2" style="color: var(--iron-grey);">22</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm mb-2" style="color: var(--blue-slate);">Sun</p>
+                            <div class="trend-bar-container">
+                                <div class="trend-bar" style="height: 40%;"></div>
+                            </div>
+                            <p class="text-xs mt-2" style="color: var(--iron-grey);">20</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
