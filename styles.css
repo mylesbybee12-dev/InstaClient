@@ -151,6 +151,15 @@ body {
     z-index: 100;
 }
 
+.sidebar-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: white;
+    padding: 4px;
+}
+
 .sidebar::before {
     content: '';
     position: absolute;
@@ -402,28 +411,29 @@ body {
 
 .leads-table th:nth-child(1) {
     border-top-left-radius: 8px;
-    width: 15%;
+    width: 14%;
 }
 
 .leads-table th:nth-child(2) {
-    width: 20%;
-}
-
-.leads-table th:nth-child(3) {
-    width: 22%;
-}
-
-.leads-table th:nth-child(4) {
     width: 18%;
 }
 
-.leads-table th:nth-child(5) {
+.leads-table th:nth-child(3) {
+    width: 18%;
+}
+
+.leads-table th:nth-child(4) {
     width: 15%;
+    text-align: center;
+}
+
+.leads-table th:nth-child(5) {
+    width: 12%;
 }
 
 .leads-table th:nth-child(6) {
     border-top-right-radius: 8px;
-    width: 10%;
+    width: 23%;
 }
 
 .leads-table td {
@@ -433,21 +443,41 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    vertical-align: middle;
 }
 
 .leads-table td:nth-child(1) {
     color: var(--iron-grey) !important;
     font-weight: 500 !important;
+    width: 14%;
 }
 
 .leads-table td:nth-child(2) {
     color: var(--steel-blue) !important;
     font-weight: 500 !important;
+    width: 18%;
+}
+
+.leads-table td:nth-child(3) {
+    width: 18%;
+}
+
+.leads-table td:nth-child(4) {
+    width: 15%;
+    text-align: center;
 }
 
 .leads-table td:nth-child(5) {
     color: var(--iron-grey) !important;
     font-weight: 600 !important;
+    width: 12%;
+}
+
+.leads-table td:nth-child(6) {
+    width: 23%;
+    text-align: left;
+    overflow: visible;
+    white-space: normal;
 }
 
 .leads-table tbody tr {
@@ -507,12 +537,12 @@ body {
 }
 
 .status-replied {
-    background-color: var(--blue-slate);
-    color: white;
+    background-color: #fbbf24;
+    color: #78350f;
 }
 
 .status-interested {
-    background-color: var(--iron-grey);
+    background-color: #10b981;
     color: white;
 }
 
@@ -696,6 +726,249 @@ body {
     }
 }
 
+/* Pagination Controls */
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #e5e7eb;
+}
+
+.pagination-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, var(--steel-blue) 0%, var(--blue-slate) 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(126, 160, 183, 0.3);
+}
+
+.pagination-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(126, 160, 183, 0.4);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+}
+
+.pagination-info {
+    font-weight: 600;
+    color: var(--iron-grey);
+    font-size: 1rem;
+}
+
+/* Prospect Cards */
+.prospect-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.prospect-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.prospect-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.prospect-card-header {
+    background: linear-gradient(135deg, #4fc3f7 0%, #2196f3 100%);
+    padding: 1.5rem;
+    position: relative;
+    min-height: 160px;
+    padding-bottom: 3rem;
+}
+
+.prospect-card-rating {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.prospect-card-rating svg {
+    width: 24px;
+    height: 24px;
+    fill: #000;
+    margin-bottom: 2px;
+}
+
+.prospect-card-rating-value {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.prospect-card-bookmark {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.prospect-card-bookmark:hover {
+    transform: scale(1.1);
+}
+
+.prospect-card-bookmark svg {
+    width: 22px;
+    height: 22px;
+    stroke: #000;
+    fill: none;
+    stroke-width: 2;
+}
+
+.prospect-card-title {
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+.prospect-card-title h3 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.prospect-card-handle {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.5rem 1.25rem;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #000;
+}
+
+.prospect-card-body {
+    padding: 0 1.5rem 1.5rem;
+    background: white;
+}
+
+.prospect-card-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: -60px auto 1.5rem;
+    border: 5px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    background: #e0e0e0;
+    position: relative;
+    z-index: 10;
+}
+
+.prospect-card-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.prospect-card-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.prospect-card-stat {
+    text-align: center;
+}
+
+.prospect-card-stat-icon {
+    width: 50px;
+    height: 50px;
+    background: #bbdefb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.5rem;
+}
+
+.prospect-card-stat-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: #000;
+}
+
+.prospect-card-stat-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.prospect-card-stat-value {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.prospect-card-message-btn {
+    width: 100%;
+    background: #90caf9;
+    color: #000;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.875rem;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.prospect-card-message-btn:hover {
+    background: #64b5f6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.prospect-card-message-btn:active {
+    transform: translateY(0);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
     .sidebar {
@@ -704,5 +977,16 @@ body {
 
     .main-content {
         margin-left: 0;
+    }
+
+    .prospect-cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .prospect-cards-grid {
+        grid-template-columns: 1fr;
     }
 }
