@@ -109,26 +109,31 @@
                 </div>
             </div>
 
-            <!-- Prospects Table -->
+            <!-- Prospect Cards Grid -->
             <div class="content-card">
-                <h2 class="text-xl font-bold mb-6" style="color: var(--iron-grey);">All Instagram Prospects</h2>
+                <h2 class="text-xl font-bold mb-6" style="color: var(--iron-grey);">Instagram Prospects</h2>
 
-                <div class="table-container">
-                    <table class="leads-table">
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Instagram Handle</th>
-                                <th>Source</th>
-                                <th>Status</th>
-                                <th>Followers</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="leadsTableBody">
-                            <!-- Populated by JavaScript -->
-                        </tbody>
-                    </table>
+                <div id="dashboardProspectCardsGrid" class="prospect-cards-grid">
+                    <!-- Cards populated by JavaScript -->
+                </div>
+
+                <!-- Pagination Controls -->
+                <div class="pagination-controls">
+                    <button id="prevPageBtn" onclick="changePage(-1)" class="pagination-btn">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Previous
+                    </button>
+                    <div class="pagination-info">
+                        <span id="pageInfo">Page 1 of 4</span>
+                    </div>
+                    <button id="nextPageBtn" onclick="changePage(1)" class="pagination-btn">
+                        Next
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </div>
