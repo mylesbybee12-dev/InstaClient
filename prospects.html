@@ -83,19 +83,10 @@
             <div class="content-card mb-6">
                 <div class="flex flex-wrap gap-4 items-center">
                     <div class="flex-1 min-w-[200px]">
-                        <input type="text" placeholder="Search prospects..." class="modal-input">
+                        <input type="text" id="searchInput" placeholder="Search prospects..." class="modal-input" oninput="filterProspects()">
                     </div>
                     <div>
-                        <select class="modal-input">
-                            <option value="">All Sources</option>
-                            <option value="Frat Tag">Frat Tag</option>
-                            <option value="College Athlete">College Athlete</option>
-                            <option value="D2D Rep">D2D Rep</option>
-                            <option value="Influencer">Influencer</option>
-                        </select>
-                    </div>
-                    <div>
-                        <select class="modal-input">
+                        <select id="statusFilter" class="modal-input" onchange="filterProspects()">
                             <option value="">All Statuses</option>
                             <option value="Visited">Visited</option>
                             <option value="Messaged">Messaged</option>

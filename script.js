@@ -451,6 +451,7 @@ function renderProspectCards() {
 // Pagination variables
 let currentPage = 1;
 const cardsPerPage = 8;
+let filteredLeadsData = [...leadsData]; // Keep a filtered copy
 
 // Function to render dashboard prospect cards from leadsData
 function renderDashboardProspectCards() {
@@ -460,10 +461,10 @@ function renderDashboardProspectCards() {
     cardsGrid.innerHTML = '';
 
     // Calculate pagination
-    const totalPages = Math.ceil(leadsData.length / cardsPerPage);
+    const totalPages = Math.ceil(filteredLeadsData.length / cardsPerPage);
     const startIndex = (currentPage - 1) * cardsPerPage;
     const endIndex = startIndex + cardsPerPage;
-    const currentPageData = leadsData.slice(startIndex, endIndex);
+    const currentPageData = filteredLeadsData.slice(startIndex, endIndex);
 
     // Convert leadsData to prospect card format
     currentPageData.forEach((lead, index) => {
@@ -481,8 +482,42 @@ function renderDashboardProspectCards() {
         cardsGrid.appendChild(card);
     });
 
+    // Show message if no prospects found
+    if (filteredLeadsData.length === 0) {
+        cardsGrid.innerHTML = '<p class="text-center text-gray-500 py-8">No prospects found matching your filters.</p>';
+    }
+
     // Update pagination info
     updatePaginationControls(totalPages);
+}
+
+// Function to filter prospects
+function filterProspects() {
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+
+    if (!searchInput || !statusFilter) return;
+
+    const searchTerm = searchInput.value.toLowerCase();
+    const statusValue = statusFilter.value;
+
+    // Filter leadsData based on search and status
+    filteredLeadsData = leadsData.filter(lead => {
+        const matchesSearch =
+            lead.name.toLowerCase().includes(searchTerm) ||
+            lead.email.toLowerCase().includes(searchTerm) ||
+            lead.company.toLowerCase().includes(searchTerm);
+
+        const matchesStatus = !statusValue || lead.status === statusValue;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    // Reset to page 1 when filtering
+    currentPage = 1;
+
+    // Re-render cards
+    renderDashboardProspectCards();
 }
 
 // Function to update pagination controls
@@ -502,7 +537,7 @@ function updatePaginationControls(totalPages) {
 
 // Function to change page
 function changePage(direction) {
-    const totalPages = Math.ceil(leadsData.length / cardsPerPage);
+    const totalPages = Math.ceil(filteredLeadsData.length / cardsPerPage);
     const newPage = currentPage + direction;
 
     if (newPage >= 1 && newPage <= totalPages) {
