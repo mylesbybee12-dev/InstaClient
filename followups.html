@@ -11,7 +11,10 @@
     <!-- Sidebar -->
     <aside class="sidebar">
         <div class="p-6">
-            <h2 class="text-2xl font-bold text-white mb-8">InstaClient</h2>
+            <div class="flex items-center gap-3 mb-8">
+                <img src="images/REAL instaclientlogo.png" alt="InstaClient Logo" class="sidebar-logo">
+                <h2 class="text-2xl font-bold text-white">InstaClient</h2>
+            </div>
             <nav class="space-y-2">
                 <a href="dashboard.html" class="nav-link">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -76,99 +79,39 @@
 
         <!-- Follow-ups Content -->
         <div class="p-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Today's Follow-ups -->
-                <div class="content-card">
-                    <div class="flex items-center justify-between mb-6">
-                        <h2 class="text-xl font-bold" style="color: var(--iron-grey);">Today's Follow-ups</h2>
-                        <span class="text-sm font-medium" style="color: var(--steel-blue);">4 pending</span>
-                    </div>
-                    <div class="space-y-3" id="tasksList">
-                        <!-- Populated by JavaScript -->
-                    </div>
+            <!-- DM Inbox -->
+            <div class="content-card mb-6">
+                <h2 class="text-xl font-bold mb-6" style="color: var(--iron-grey);">Inbox Messages</h2>
+                <div class="space-y-3" id="dmInboxList">
+                    <!-- Populated by JavaScript -->
                 </div>
+            </div>
 
-                <!-- This Week -->
-                <div class="content-card">
-                    <div class="flex items-center justify-between mb-6">
-                        <h2 class="text-xl font-bold" style="color: var(--iron-grey);">This Week</h2>
-                        <span class="text-sm font-medium" style="color: var(--steel-blue);">8 tasks</span>
+            <!-- Upcoming Calls & Meetings -->
+            <div class="content-card">
+                <h2 class="text-xl font-bold mb-6" style="color: var(--iron-grey);">Upcoming Calls & Meetings</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 rounded-lg" style="background-color: var(--icy-blue);">
+                        <div class="flex-shrink-0 w-16 text-center">
+                            <p class="text-2xl font-bold" style="color: var(--steel-blue);">18</p>
+                            <p class="text-xs text-gray-600">DEC</p>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold" style="color: var(--iron-grey);">Discovery Call - @sarah_lifestyle</p>
+                            <p class="text-sm text-gray-600">3:00 PM - 3:30 PM</p>
+                        </div>
+                        <button class="btn-secondary text-sm">Join Call</button>
                     </div>
-                    <div class="space-y-3">
-                        <div class="task-item">
-                            <input type="checkbox" class="task-checkbox">
-                            <span class="task-text">Send recruiting pitch to @fitness_bros</span>
+                    <div class="flex items-center gap-4 p-4 rounded-lg" style="background-color: var(--icy-blue);">
+                        <div class="flex-shrink-0 w-16 text-center">
+                            <p class="text-2xl font-bold" style="color: var(--steel-blue);">20</p>
+                            <p class="text-xs text-gray-600">DEC</p>
                         </div>
-                        <div class="task-item">
-                            <input type="checkbox" class="task-checkbox">
-                            <span class="task-text">Follow up with Marcus Thompson</span>
+                        <div class="flex-1">
+                            <p class="font-semibold" style="color: var(--iron-grey);">Strategy Session - @mark_business</p>
+                            <p class="text-sm text-gray-600">1:00 PM - 2:00 PM</p>
                         </div>
-                        <div class="task-item">
-                            <input type="checkbox" class="task-checkbox">
-                            <span class="task-text">Schedule call with @college_ballers</span>
-                        </div>
-                        <div class="task-item">
-                            <input type="checkbox" class="task-checkbox">
-                            <span class="task-text">Review responses from frat prospects</span>
-                        </div>
-                        <div class="task-item completed">
-                            <input type="checkbox" class="task-checkbox" checked>
-                            <span class="task-text">Update prospect database</span>
-                        </div>
-                        <div class="task-item">
-                            <input type="checkbox" class="task-checkbox">
-                            <span class="task-text">Send follow-up to D2D reps</span>
-                        </div>
-                        <div class="task-item completed">
-                            <input type="checkbox" class="task-checkbox" checked>
-                            <span class="task-text">Check Instagram analytics</span>
-                        </div>
-                        <div class="task-item">
-                            <input type="checkbox" class="task-checkbox">
-                            <span class="task-text">Reach out to new athlete tags</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Upcoming -->
-                <div class="content-card lg:col-span-2">
-                    <div class="flex items-center justify-between mb-6">
-                        <h2 class="text-xl font-bold" style="color: var(--iron-grey);">Upcoming Calls & Meetings</h2>
-                        <button class="btn-primary">+ Add Event</button>
-                    </div>
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-lg border-2" style="border-color: var(--icy-blue); background-color: rgba(169, 206, 244, 0.05);">
-                            <div class="flex items-start justify-between">
-                                <div>
-                                    <h3 class="font-bold mb-1" style="color: var(--iron-grey);">Call with Emily Rodriguez</h3>
-                                    <p class="text-sm text-gray-600">Discuss D2D opportunity</p>
-                                    <p class="text-sm mt-2" style="color: var(--steel-blue);">Tomorrow, 2:00 PM</p>
-                                </div>
-                                <span class="status-badge status-interested">High Priority</span>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-lg border-2" style="border-color: var(--icy-blue); background-color: rgba(169, 206, 244, 0.05);">
-                            <div class="flex items-start justify-between">
-                                <div>
-                                    <h3 class="font-bold mb-1" style="color: var(--iron-grey);">Follow-up with @mikechen_fit</h3>
-                                    <p class="text-sm text-gray-600">Send training resources and next steps</p>
-                                    <p class="text-sm mt-2" style="color: var(--steel-blue);">Friday, 10:00 AM</p>
-                                </div>
-                                <span class="status-badge status-messaged">Medium</span>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-lg border-2" style="border-color: var(--icy-blue); background-color: rgba(169, 206, 244, 0.05);">
-                            <div class="flex items-start justify-between">
-                                <div>
-                                    <h3 class="font-bold mb-1" style="color: var(--iron-grey);">Group DM: Frat prospects</h3>
-                                    <p class="text-sm text-gray-600">Intro to company culture and benefits</p>
-                                    <p class="text-sm mt-2" style="color: var(--steel-blue);">Next Monday, 3:30 PM</p>
-                                </div>
-                                <span class="status-badge status-visited">Low</span>
-                            </div>
-                        </div>
+                        <button class="btn-secondary text-sm">Join Call</button>
                     </div>
                 </div>
             </div>

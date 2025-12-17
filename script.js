@@ -592,6 +592,80 @@ const tasksData = [
     }
 ];
 
+// DM Inbox Data
+const dmInboxData = [
+    {
+        id: 1,
+        from: '@sarahj_lifestyle',
+        name: 'Sarah Johnson',
+        message: 'Hey! Thanks for reaching out. Would love to hear more about this opportunity.',
+        time: '2 min ago',
+        avatar: 'https://i.pravatar.cc/150?img=5',
+        unread: true,
+        responseOptions: [
+            "Absolutely! We are looking for motivated individuals like you to join our team. When would be a good time for a quick call?",
+            "Great question! This is a sales position focused on door-to-door marketing. Are you interested in learning more?",
+            "Thanks for getting back to me! Let me send you some details about the role and compensation structure."
+        ]
+    },
+    {
+        id: 2,
+        from: '@mikechen_fit',
+        name: 'Mike Chen',
+        message: 'Saw your message. Can you tell me more about the compensation?',
+        time: '15 min ago',
+        avatar: 'https://i.pravatar.cc/150?img=12',
+        unread: true,
+        responseOptions: [
+            "Our top performers earn between $3k-$8k per month. Base pay plus commission structure. Interested in hearing more?",
+            "Great question! Compensation is performance-based with unlimited earning potential. Want to schedule a call to discuss?",
+            "We offer competitive base pay plus commission. Our average rep makes $4.5k/month. Should I send you more details?"
+        ]
+    },
+    {
+        id: 3,
+        from: '@emilyrodriguez',
+        name: 'Emily Rodriguez',
+        message: 'This sounds interesting but I need more info about the time commitment.',
+        time: '1 hour ago',
+        avatar: 'https://i.pravatar.cc/150?img=25',
+        unread: false,
+        responseOptions: [
+            "Most reps work 20-30 hours per week with flexible scheduling. You set your own hours. Does that work for you?",
+            "Time commitment is flexible! Many of our reps are students or have other jobs. Can we chat more about your schedule?",
+            "Great question! This is part-time and very flexible. You choose when you want to work. Want to learn more?"
+        ]
+    },
+    {
+        id: 4,
+        from: '@davidkim_daily',
+        name: 'David Kim',
+        message: 'Is this a legitimate opportunity or MLM?',
+        time: '3 hours ago',
+        avatar: 'https://i.pravatar.cc/150?img=33',
+        unread: false,
+        responseOptions: [
+            "This is 100% legitimate W2 employment, not MLM. You work directly for our company selling products door-to-door. No recruiting required.",
+            "Totally understand the concern! This is traditional sales employment with hourly pay plus commission. No MLM structure at all.",
+            "Great question - this is a real sales job with a paycheck, not MLM. Happy to provide references from current team members."
+        ]
+    },
+    {
+        id: 5,
+        from: '@jessbrown_wellness',
+        name: 'Jessica Brown',
+        message: 'I might be interested. What is the next step?',
+        time: '5 hours ago',
+        avatar: 'https://i.pravatar.cc/150?img=47',
+        unread: false,
+        responseOptions: [
+            "Awesome! Next step is a quick 15-minute phone call to discuss the role and answer your questions. When works for you?",
+            "Great to hear! I would love to set up a brief intro call. Are you free this week for a chat?",
+            "Perfect! Let me get you scheduled for an interview. Do you have availability tomorrow or Thursday?"
+        ]
+    }
+];
+
 // Login Page Logic
 if (document.getElementById('loginForm')) {
     const loginForm = document.getElementById('loginForm');
@@ -803,6 +877,126 @@ function renderTasksList() {
     });
 }
 
+
+// Function to render DM inbox
+function renderDMInbox() {
+    const inboxList = document.getElementById('dmInboxList');
+    if (!inboxList) return;
+
+    inboxList.innerHTML = '';
+
+    dmInboxData.forEach(dm => {
+        const dmItem = document.createElement('div');
+        dmItem.className = 'dm-notification';
+
+        // Create header
+        const header = document.createElement('div');
+        header.className = 'dm-notification-header';
+        header.onclick = () => toggleDMOptions(dm.id);
+        header.innerHTML = `
+            <div class="flex items-center gap-3 flex-1">
+                <img src="${dm.avatar}" alt="${dm.name}" class="dm-avatar">
+                <div class="flex-1">
+                    <div class="flex items-center gap-2">
+                        <h3 class="dm-sender-name">${dm.name}</h3>
+                        <span class="dm-sender-handle">${dm.from}</span>
+                        ${dm.unread ? '<span class="dm-unread-badge">NEW</span>' : ''}
+                    </div>
+                    <p class="dm-preview">${dm.message}</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="dm-time">${dm.time}</span>
+                <svg class="dm-chevron" id="chevron-${dm.id}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </div>
+        `;
+
+        // Create options panel
+        const optionsPanel = document.createElement('div');
+        optionsPanel.className = 'dm-options-panel';
+        optionsPanel.id = `dm-options-${dm.id}`;
+
+        const fullMessage = document.createElement('div');
+        fullMessage.className = 'dm-full-message';
+        fullMessage.innerHTML = `<p>"${dm.message}"</p>`;
+
+        const responseOptions = document.createElement('div');
+        responseOptions.className = 'dm-response-options';
+        responseOptions.innerHTML = '<h4 class="dm-options-title">Quick Response Options:</h4>';
+
+        dm.responseOptions.forEach((option, index) => {
+            const optionItem = document.createElement('div');
+            optionItem.className = 'dm-option-item';
+
+            const optionText = document.createElement('p');
+            optionText.className = 'dm-option-text';
+            optionText.textContent = option;
+
+            const sendBtn = document.createElement('button');
+            sendBtn.className = 'dm-send-btn';
+            sendBtn.onclick = () => sendDMResponse(dm.id, index);
+            sendBtn.innerHTML = `
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+                Send
+            `;
+
+            optionItem.appendChild(optionText);
+            optionItem.appendChild(sendBtn);
+            responseOptions.appendChild(optionItem);
+        });
+
+        optionsPanel.appendChild(fullMessage);
+        optionsPanel.appendChild(responseOptions);
+
+        dmItem.appendChild(header);
+        dmItem.appendChild(optionsPanel);
+        inboxList.appendChild(dmItem);
+    });
+}
+
+// Function to toggle DM options panel
+function toggleDMOptions(dmId) {
+    const panel = document.getElementById(`dm-options-${dmId}`);
+    const chevron = document.getElementById(`chevron-${dmId}`);
+
+    if (!panel || !chevron) return;
+
+    const isOpen = panel.classList.contains('open');
+
+    // Close all other panels
+    document.querySelectorAll('.dm-options-panel').forEach(p => {
+        p.classList.remove('open');
+    });
+    document.querySelectorAll('.dm-chevron').forEach(c => {
+        c.classList.remove('rotated');
+    });
+
+    // Toggle current panel
+    if (!isOpen) {
+        panel.classList.add('open');
+        chevron.classList.add('rotated');
+    }
+}
+
+// Function to send DM response
+function sendDMResponse(dmId, optionIndex) {
+    const dm = dmInboxData.find(d => d.id === dmId);
+    if (!dm) return;
+
+    const response = dm.responseOptions[optionIndex];
+    alert(`Sending to ${dm.from}:\n\n${response}`);
+
+    // In real app, this would send via Instagram API
+    // After sending, you could mark as read and close the panel
+    dm.unread = false;
+    toggleDMOptions(dmId);
+    renderDMInbox();
+}
+
 // Initialize Dashboard when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize Dashboard
@@ -810,6 +1004,7 @@ document.addEventListener('DOMContentLoaded', function() {
     renderTasksList();
     renderProspectCards();
     renderDashboardProspectCards();
+    renderDMInbox();
 });
 
 // Toggle Task Completion
